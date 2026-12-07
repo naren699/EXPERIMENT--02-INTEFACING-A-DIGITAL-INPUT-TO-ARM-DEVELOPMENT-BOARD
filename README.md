@@ -52,11 +52,52 @@ The full form of an ARM is an advanced reduced instruction set computer (RISC) m
 
 ## STM 32 CUBE PROGRAM :
 
+```
+#include "main.h"
+
+GPIO_PinState pb;
+
+void push_button(void);
+
+int main(void)
+{
+    while (1)
+    {
+        push_button();
+    }
+}
+
+void push_button(void)
+{
+    pb = HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_0);
+
+    if (pb == GPIO_PIN_RESET)
+    {
+        // Button pressed: LED ON
+        HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, GPIO_PIN_SET);
+        HAL_Delay(2000);
+
+    }
+    else
+    {
+        // Button released: LED OFF
+        HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, GPIO_PIN_RESET);
+        HAL_Delay(2000);
+
+    }
+}
+```
+
 
 
 ## Output  :
+<img width="1280" height="722" alt="pmc_exp_2" src="https://github.com/user-attachments/assets/2d0db704-a29a-4b64-9797-97d8b2aef75a" />
+
  
 ## layout of the circuit 
+
+<img width="1912" height="1190" alt="Screenshot 2026-10-31 142636" src="https://github.com/user-attachments/assets/6e93b47f-32f8-40b9-8d18-0e7b6f86bbd0" />
+
  
  
 ## Result :
